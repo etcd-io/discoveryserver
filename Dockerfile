@@ -1,4 +1,4 @@
-FROM golang:1.24.4 as builder
+FROM golang:1.27.4 AS builder
 MAINTAINER "etcd Authors"
 
 WORKDIR /tmp/go
