@@ -43,6 +43,8 @@ import (
 var newCounter *prometheus.CounterVec
 
 func init() {
+	clientv3.SetLogger(grpclog.NewLoggerV2(os.Stdout, os.Stdout, os.Stdout))
+
 	newCounter = prometheus.NewCounterVec(
 		prometheus.CounterOpts{
 			Name: "endpoint_new_requests_total",
@@ -71,7 +73,6 @@ func Setup(etcdCURL, disc string) *State {
 		DialTimeout:      5 * time.Second,
 		AutoSyncInterval: 30 * time.Second,
 	})
-	clientv3.SetLogger(grpclog.NewLoggerV2(os.Stdout, os.Stdout, os.Stdout))
 	if err != nil {
 		panic(err)
 	}
